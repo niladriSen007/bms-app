@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-BookMyShowApplication<bookMyShow>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.bms.bookMyShow.BookMyShowApplication",
+            "projectName": "bookMyShow",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
