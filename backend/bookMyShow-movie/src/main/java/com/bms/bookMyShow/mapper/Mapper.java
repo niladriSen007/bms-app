@@ -2,7 +2,6 @@ package com.bms.bookMyShow.mapper;
 
 import com.bms.bookMyShow.dto.MovieDto;
 import com.bms.bookMyShow.dto.MovieRequestDto;
-import com.bms.bookMyShow.model.ElasticMovie;
 import com.bms.bookMyShow.model.Movie;
 
 public class Mapper {
@@ -30,16 +29,16 @@ public class Mapper {
                 .build();
     }
 
-    public static MovieDto toMovieDto(ElasticMovie elasticMovie) {
-        return MovieDto.builder()
-                .title(elasticMovie.getTitle())
-                .description(elasticMovie.getDescription())
-                .genre(elasticMovie.getGenre())
-                .language(elasticMovie.getLanguage())
-                .releaseDate(elasticMovie.getReleaseDate())
-                .city(elasticMovie.getCity())
-                .posterUrl(null)
-                .rating(0f)
-                .build();
-    }
+//    public static MovieDto toMovieDto(ElasticMovie elasticMovie) {
+//        return MovieDto.builder()
+//                .title(elasticMovie.getTitle())
+//                .description(elasticMovie.getDescription())
+//                .genre(elasticMovie.getGenre())
+//                .language(elasticMovie.getLanguage())
+//                .releaseDate(elasticMovie.getReleaseDate())
+//                .city(elasticMovie.getCity())
+//                .posterUrl(null)
+//                .rating(0f)
+//                .build();
+//    }
 }

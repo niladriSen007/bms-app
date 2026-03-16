@@ -1,6 +1,31 @@
 version: "3.8"
 
 services:
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: kafka
+    ports:
+      - "9092:9092"
+      - "9093:9093"
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_MIN_INSYNC_REPLICAS: 1
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+    networks:
+       - bms-network
+
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:9.2.5
     container_name: elasticsearch
@@ -17,19 +42,19 @@ services:
     volumes:
       - es_data:/usr/share/elasticsearch/data
     networks:
-      - movie-network
+      - bms-network
     restart: unless-stopped
 
   redis:
     image: redis:7.2
     container_name: redis
-    command: ["redis-server", "--appendonly", "yes"]
+    command: [ "redis-server", "--appendonly", "yes" ]
     ports:
       - "6379:6379"
     volumes:
       - redis_data:/data
     networks:
-      - movie-network
+      - bms-network
 
   postgres-movie:
     image: postgres:18
@@ -43,12 +68,12 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
     networks:
-      - movie-network
+      - bms-network
 
 volumes:
   es_data:
   redis_data:
   pgdata:
 networks:
-  movie-network:
+  bms-network:
     driver: bridge

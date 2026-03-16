@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: bookMyShow-search
+  elasticsearch:
+    uris: http://localhost:9200
+  data:
+    elasticsearch:
+      repositories:
+        # false = app starts without Elasticsearch (uses NoOpElasticMovieService).
+        # Use profile 'elasticsearch' when ES is running to enable the real repository.
+        enabled: true
+    redis:
+      host: localhost
+      port: 6379
+      password: redis
+  cache:
+    type: redis
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: product-service-group
+      isolation-level: READ_COMMITTED
+    producer:
+      acks: all
+      # retries: 3
+      properties:
+        # retry.backoff.ms: 1000 # 1second delay between retries
+        delivery.timeout.ms: 120000 # 2 minutes timeout for each request
+        linger.ms: 0 # 0 ms delay between messages
+        request.timeout.ms: 30000 # 30 seconds timeout for each request
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+server:
+  port: 8001

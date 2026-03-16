@@ -8,7 +8,6 @@ import com.bms.bookMyShow.service.IMovieService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
-import com.bms.bookMyShow.service.IElasticMovieService;
 
 /**
  * REST controller for the movie file manager.

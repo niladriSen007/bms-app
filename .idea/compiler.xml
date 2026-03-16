@@ -3,20 +3,33 @@
   <component name="CompilerConfiguration">
     <annotationProcessing>
       <profile default="true" name="Default" enabled="true" />
-      <profile name="Annotation profile for Book My Show" enabled="true">
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="bookMyShow-serviceDiscovery" />
+      </profile>
+      <profile name="Annotation profile for bms-app" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
         </processorPath>
+        <module name="bookMyShow-search" />
+        <module name="bookMyShow-apiGateway" />
+        <module name="bms-common-dtos" />
         <module name="bookMyShow" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="bms-common-dtos" options="-parameters" />
       <module name="bookMyShow" options="-parameters" />
+      <module name="bookMyShow-apiGateway" options="-parameters" />
+      <module name="bookMyShow-search" options="-parameters" />
+      <module name="bookMyShow-serviceDiscovery" options="-parameters" />
     </option>
   </component>
 </project>
